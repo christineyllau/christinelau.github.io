@@ -33,13 +33,15 @@
     a:hover { color: var(--ink); }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    .page { max-width: 680px; margin: 0 auto; padding: 5rem 1.5rem 4rem; }
+    .top { background: #EAF0EC; border-top: 4px solid var(--accent); padding: 5.5rem 1.5rem 3rem; }
+    .top-inner { max-width: 680px; margin: 0 auto; }
+    .page { max-width: 680px; margin: 0 auto; padding: 2.8rem 1.5rem 4rem; }
 
     .lang-toggle { position: absolute; top: 1.4rem; right: 1.5rem; display: flex; gap: 0.9rem; }
     .lang-btn {
       background: none; border: none; cursor: pointer;
       font-family: inherit; font-size: 0.85rem; font-weight: 400;
-      color: var(--muted); padding: 0.2rem 0;
+      color: var(--body); padding: 0.2rem 0;
       border-bottom: 1px solid transparent;
     }
     .lang-btn.active { color: var(--ink); border-bottom-color: var(--accent); }
@@ -58,7 +60,7 @@
       font-weight: 300;
       line-height: 1.5;
       color: var(--ink);
-      margin-bottom: 3rem;
+      margin-bottom: 0;
     }
 
     h2 {
@@ -108,10 +110,15 @@
     <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
   </div>
 
+  <header class="top">
+    <div class="top-inner">
+      <h1>Christine Lau</h1>
+      <p class="lead" data-en="The gap between policy intent and real outcomes isn&rsquo;t a communication problem. It&rsquo;s a systems problem &mdash; and it&rsquo;s solvable." data-fr="L&rsquo;&eacute;cart entre l&rsquo;intention politique et les r&eacute;sultats concrets n&rsquo;est pas un probl&egrave;me de communication. C&rsquo;est un probl&egrave;me syst&eacute;mique &mdash; et il est r&eacute;soluble.">The gap between policy intent and real outcomes isn&rsquo;t a communication problem. It&rsquo;s a systems problem &mdash; and it&rsquo;s solvable.</p>
+    </div>
+  </header>
+
   <main class="page">
 
-    <h1>Christine Lau</h1>
-    <p class="lead" data-en="The gap between policy intent and real outcomes isn&rsquo;t a communication problem. It&rsquo;s a systems problem &mdash; and it&rsquo;s solvable." data-fr="L&rsquo;&eacute;cart entre l&rsquo;intention politique et les r&eacute;sultats concrets n&rsquo;est pas un probl&egrave;me de communication. C&rsquo;est un probl&egrave;me syst&eacute;mique &mdash; et il est r&eacute;soluble.">The gap between policy intent and real outcomes isn&rsquo;t a communication problem. It&rsquo;s a systems problem &mdash; and it&rsquo;s solvable.</p>
 
     <p data-en="Over 25 years in the Canadian federal public service, I worked on making governments deliver by fixing the back end &mdash; building the performance systems, governance structures, and accountability frameworks that close the gap between what policy promises and what people actually experience. I did this work in both official languages, across some of Canada&rsquo;s largest and most complex public sector environments, where it mattered how institutions actually function, not just how they&rsquo;re supposed to." data-fr="Pendant plus de 25 ans au sein de la fonction publique f&eacute;d&eacute;rale canadienne, j&rsquo;ai travaill&eacute; &agrave; faire en sorte que les gouvernements livrent en r&eacute;parant les rouages internes &mdash; en b&acirc;tissant les syst&egrave;mes de performance, les structures de gouvernance et les cadres de responsabilisation qui comblent l&rsquo;&eacute;cart entre ce que la politique promet et ce que les gens vivent r&eacute;ellement. J&rsquo;ai fait ce travail dans les deux langues officielles, dans certains des environnements du secteur public les plus vastes et les plus complexes du Canada, o&ugrave; ce qui comptait &eacute;tait le fonctionnement r&eacute;el des institutions, et pas seulement la fa&ccedil;on dont elles sont cens&eacute;es fonctionner.">Over 25 years in the Canadian federal public service, I worked on making governments deliver by fixing the back end &mdash; building the performance systems, governance structures, and accountability frameworks that close the gap between what policy promises and what people actually experience. I did this work in both official languages, across some of Canada&rsquo;s largest and most complex public sector environments, where it mattered how institutions actually function, not just how they&rsquo;re supposed to.</p>
 
@@ -193,9 +200,6 @@
       document.documentElement.lang = lang;
     }
   </script>
-
-</body>
-</html>
 
 </body>
 </html>
