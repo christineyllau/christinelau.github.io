@@ -73,6 +73,17 @@
     p { margin-bottom: 1.1rem; }
     strong { font-weight: 500; color: var(--ink); }
 
+    .stack { max-width: 440px; margin: 1.8rem 0 2.2rem; }
+    .layer { border: 1px solid var(--accent); padding: 0.9rem 1.2rem; line-height: 1.45; }
+    .layer strong { display: block; font-weight: 500; color: var(--ink); }
+    .layer span { display: block; font-size: 0.88rem; color: var(--muted); }
+    .stack figcaption { margin-top: 0.9rem; font-size: 0.85rem; color: var(--muted); }
+    .layer-core { background: var(--accent); border-color: var(--accent); }
+    .layer-core strong { color: #fff; }
+    .layer-core span { color: rgba(255,255,255,0.85); }
+    .link { position: relative; width: 1px; height: 1.5rem; background: var(--accent); margin: 0 auto; }
+    .link::after { content: ''; position: absolute; bottom: -1px; left: -4px; border: 4px solid transparent; border-top: 6px solid var(--accent); border-bottom: 0; }
+
     ul.work { list-style: none; }
     ul.work li { padding-left: 1.2rem; position: relative; margin-bottom: 0.9rem; }
     ul.work li::before { content: '\2013'; position: absolute; left: 0; color: var(--accent); }
@@ -126,6 +137,24 @@
 
     <h2 data-en="Selected work" data-fr="R&eacute;alisations choisies">Selected work</h2>
     <p data-en="The common thread is the back end: the measurement, oversight, governance, and accountability machinery that decides whether a policy becomes a service people can actually use." data-fr="Le fil conducteur&nbsp;: les rouages internes &mdash; la mesure, la surveillance, la gouvernance et la responsabilisation qui d&eacute;terminent si une politique devient un service r&eacute;ellement utilisable.">The common thread is the back end: the measurement, oversight, governance, and accountability machinery that decides whether a policy becomes a service people can actually use.</p>
+
+    <figure class="stack">
+      <div class="layer">
+        <strong data-en="Policy" data-fr="La politique">Policy</strong>
+        <span data-en="What gets promised" data-fr="Ce qui est promis">What gets promised</span>
+      </div>
+      <div class="link" aria-hidden="true"></div>
+      <div class="layer layer-core">
+        <strong data-en="The back end" data-fr="Les rouages internes">The back end</strong>
+        <span data-en="Measurement, oversight, governance, accountability" data-fr="Mesure, surveillance, gouvernance, responsabilisation">Measurement, oversight, governance, accountability</span>
+      </div>
+      <div class="link" aria-hidden="true"></div>
+      <div class="layer">
+        <strong data-en="The service" data-fr="Le service">The service</strong>
+        <span data-en="What people actually experience" data-fr="Ce que les gens vivent r&eacute;ellement">What people actually experience</span>
+      </div>
+      <figcaption data-en="My work spans all three, but it most often sits in the middle." data-fr="Mon travail touche aux trois niveaux, mais se situe le plus souvent au milieu.">My work spans all three, but it most often sits in the middle.</figcaption>
+    </figure>
     <ul class="work">
       <li data-en="Originated the conceptual framework and design architecture behind the Enterprise Health Approach — a risk-based service and digital oversight and governance model informing Canada's Policy on Service and Digital reset." data-fr="Élaboré le cadre conceptuel et l'architecture de conception de l'Approche santé organisationnelle — un modèle de surveillance et de gouvernance des services et du numérique fondé sur le risque qui oriente la réinitialisation de la Politique sur les services et le numérique du Canada.">Originated the conceptual framework and design architecture behind the Enterprise Health Approach — a risk-based service and digital oversight and governance model informing Canada's Policy on Service and Digital reset.</li>
       <li data-en="Designed and implemented an enterprise performance framework for the entire core federal public service — spanning 100+ organizations — supporting whole-of-government service and digital policy." data-fr="Conçu et mis en œuvre un cadre de performance d'entreprise pour l'ensemble de la fonction publique fédérale — couvrant plus de 100 organisations — à l'appui de la politique gouvernementale sur les services et le numérique.">Designed and implemented an enterprise performance framework for the entire core federal public service — spanning 100+ organizations — supporting whole-of-government service and digital policy.</li>
@@ -201,5 +230,7 @@
     }
   </script>
 
+</body>
+</html>
 </body>
 </html>
