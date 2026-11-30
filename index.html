@@ -92,9 +92,11 @@
     .writing-card:nth-child(n+6) { display: none; }
     .writing-card:hover .writing-card-title { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
-    ul.media { list-style: none; margin-top: 1.6rem; }
-    ul.media li { margin-bottom: 0.7rem; line-height: 1.5; }
+    ul.media { list-style: none; margin-top: 1.8rem; }
+    ul.media li { display: flex; align-items: flex-start; gap: 0.9rem; margin-bottom: 1.1rem; line-height: 1.5; }
+    ul.media a { font-weight: 400; }
     ul.media span { display: block; font-size: 0.82rem; color: var(--muted); }
+    .media-icon { flex: 0 0 auto; width: 26px; height: 26px; margin-top: 0.1rem; stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
     footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); font-size: 0.82rem; color: var(--muted); }
   </style>
@@ -169,8 +171,8 @@
     <p><a href="https://medium.com/@christinelauca" target="_blank" rel="noopener" data-en="All posts on Medium" data-fr="Tous mes articles sur Medium">All posts on Medium</a></p>
 
     <ul class="media">
-      <li><a href="https://www.teachingpublicservice.digital/case-study-christine-lau" target="_blank" rel="noopener">Case study: Building enterprise digital performance measurement in the Canadian federal government</a><span>Teaching Public Service in the Digital Age, 2025</span></li>
-      <li><a href="https://publicsectornetwork.com/insight/lets-chat-with-treasury-board-of-canada-secretariat-modernizing-the-policy-on-service-and-digital" target="_blank" rel="noopener">Enterprise Health Approach and the modernization of Canada's Policy on Service and Digital</a><span>Public Sector Network, 2025</span></li>
+      <li><svg class="media-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><div><a href="https://www.teachingpublicservice.digital/case-study-christine-lau" target="_blank" rel="noopener">Case study: Building enterprise digital performance measurement in the Canadian federal government</a><span>Teaching Public Service in the Digital Age, 2025</span></div></li>
+      <li><svg class="media-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><div><a href="https://publicsectornetwork.com/insight/lets-chat-with-treasury-board-of-canada-secretariat-modernizing-the-policy-on-service-and-digital" target="_blank" rel="noopener">Enterprise Health Approach and the modernization of Canada's Policy on Service and Digital</a><span>Public Sector Network, 2025</span></div></li>
     </ul>
 
     <h2 data-en="Get in touch" data-fr="Me joindre">Get in touch</h2>
