@@ -4,579 +4,131 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Christine Lau</title>
+  <meta name="description" content="Christine Lau: service and digital performance and public sector governance." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --dark: #F7F7F5;
-      --bg: #F7F7F5;
-      --surface: #F7F7F5;
+      --bg: #FFFFFF;
       --ink: #16181A;
       --body: #43474C;
-      --accent: #3B5D50;
-      --accent-bright: #4C7A69;
       --muted: #83878C;
-      --line: #16181A;
-      --white: #ffffff;
+      --accent: #3B5D50;
+      --rule: #E4E4E0;
     }
-
-    html { scroll-behavior: smooth; }
 
     body {
       background: var(--bg);
       color: var(--body);
       font-family: 'Inter', sans-serif;
       font-weight: 300;
-      font-size: 16px;
-      line-height: 1.7;
-      min-height: 100vh;
+      font-size: 1.02rem;
+      line-height: 1.75;
     }
 
-    .lang-bar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: flex-end;
-      padding: 1.4rem 2.5rem;
-      background: transparent;
-      pointer-events: none;
-    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    .lang-toggle {
-      display: flex;
-      gap: 0;
-      pointer-events: auto;
-      border: 1.5px solid var(--ink);
-    }
+    .page { max-width: 680px; margin: 0 auto; padding: 5rem 1.5rem 4rem; }
 
+    .lang-toggle { position: absolute; top: 1.4rem; right: 1.5rem; display: flex; gap: 0.9rem; }
     .lang-btn {
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 0.3rem 0.7rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--muted);
-      transition: color 0.2s, background 0.2s;
-    }
-
-    .lang-btn.active { color: var(--white); background: var(--ink); }
-    .lang-btn:not(.active):hover { color: var(--ink); }
-
-    header {
-      background: var(--bg);
-      padding: 8rem 0 4rem;
-      opacity: 0;
-      animation: fadeIn 0.9s ease forwards 0.1s;
-    }
-
-    .header-inner {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 3.5rem 3rem;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 2rem;
-      border: 1px solid var(--ink);
-    }
-
-    .name {
-      font-family: 'Inter', sans-serif;
-      font-size: clamp(2.3rem, 5vw, 3.4rem);
-      font-weight: 400;
-      letter-spacing: -0.015em;
-      line-height: 1.0;
-      color: var(--ink);
-      margin-bottom: 0.9rem;
-    }
-
-    .tagline { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
-    .tagline-sub { font-size: 0.86rem; font-weight: 300; color: var(--muted); margin-top: 0.3rem; }
-    .tagline-bilingual { font-size: 0.8rem; font-weight: 300; color: var(--muted); margin-top: 0.9rem; }
-
-    .header-right { text-align: right; flex-shrink: 0; max-width: 260px; }
-
-    .headline {
-      font-family: 'Inter', sans-serif;
-      font-style: italic;
-      font-size: clamp(1.2rem, 2.4vw, 1.55rem);
-      font-weight: 400;
-      color: var(--body);
-      line-height: 1.3;
-    }
-
-    .page-body { max-width: 960px; margin: 0 auto; padding: 3rem 2.5rem 8rem; }
-
-    .pull-quote-section { display: none; }
-
-    .section-wrap { margin-bottom: 4.5rem; }
-
-    .section-white, .section-surface { background: transparent; padding: 0; border-bottom: none; }
-
-    .section-label {
-      display: inline-block;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--ink);
-      border: 1px solid var(--ink);
-      padding: 0.4rem 0.9rem;
-      margin-bottom: 2.2rem;
-    }
-
-    .section-label::after { content: none; }
-
-    /* ABOUT — two boxed tiles, one filled */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 0;
-      border: 1px solid var(--ink);
-    }
-    .about-quote {
-      background: var(--ink);
-      color: var(--white);
-      font-family: 'Inter', sans-serif;
-      font-style: italic;
-      font-weight: 300;
-      font-size: clamp(1.3rem, 2.4vw, 1.7rem);
-      line-height: 1.6;
-      letter-spacing: -0.005em;
-      padding: 3.2rem;
-    }
-    .about-quote em {
-      font-style: normal;
-      color: #A9C9BB;
-    }
-    .about-right {
-      padding: 3.2rem;
-      border-left: 1px solid var(--ink);
-    }
-    .bio {
-      font-size: clamp(0.9rem, 1.5vw, 0.98rem);
-      font-weight: 300;
-      line-height: 1.8;
-      color: var(--body);
-      margin-bottom: 1.4rem;
-    }
-    .known-for {
-      font-size: 0.9rem;
-      font-weight: 400;
-      color: var(--body);
-      padding-left: 1rem;
-      border-left: 2px solid var(--accent);
-      line-height: 1.6;
-    }
-    @media (max-width: 680px) {
-      .about-grid { grid-template-columns: 1fr; }
-      .about-right { border-left: none; border-top: 2px solid var(--ink); }
-    }
-
-    /* WORKING TOGETHER — bordered boxes, one filled */
-    .working-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--ink); }
-
-    .working-col { padding: 2.8rem; }
-    .working-col:first-child { border-right: 1px solid var(--ink); background: var(--white); }
-    .working-col:first-child .working-col-title,
-    .working-col:first-child ul li { color: var(--ink); }
-    .working-col:first-child .working-col-desc { color: var(--muted); border-bottom-color: var(--line); }
-    .working-col:first-child ul li::before { color: var(--accent); }
-
-    .working-col-title { font-size: 0.98rem; font-weight: 500; color: var(--ink); margin-bottom: 0.5rem; }
-
-    .working-col-desc {
-      font-size: 0.84rem;
-      font-weight: 300;
-      color: var(--muted);
-      margin-bottom: 1.2rem;
-      padding-bottom: 1.2rem;
-      border-bottom: 1px solid var(--line);
-      line-height: 1.55;
-    }
-
-    .working-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
-
-    .working-col ul li {
-      font-size: 0.88rem;
-      font-weight: 300;
-      color: var(--body);
-      padding-left: 1rem;
-      position: relative;
-    }
-
-    .working-col ul li::before { content: '\2013'; position: absolute; left: 0; color: var(--accent); }
-
-    @media (max-width: 680px) {
-      .working-cols { grid-template-columns: 1fr; }
-      .working-col:first-child { border-right: none; border-bottom: 2px solid var(--ink); }
-    }
-
-    /* SELECTED WORK — grid of boxes, first spans full width */
-    .highlights {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: -1px;
-      border: 1px solid var(--ink);
-    }
-
-    .highlight-item {
-      padding: 2.2rem;
-      border: 1px solid var(--line);
-      margin: -1px;
-      font-size: 0.92rem;
-      font-weight: 300;
-      color: var(--body);
-      line-height: 1.7;
-    }
-
-    .highlight-item:first-child { grid-column: 1 / -1; background: var(--white); font-size: 1rem; }
-
-    @media (max-width: 680px) {
-      .highlights { grid-template-columns: 1fr; }
-      .highlight-item:first-child { grid-column: auto; }
-    }
-
-    /* STICKY NAV */
-    .site-nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 90;
-      background: rgba(247, 247, 245, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 2px solid var(--ink);
-      transform: translateY(-100%);
-      transition: transform 0.3s ease;
-      padding: 0 2.5rem;
-    }
-    .site-nav.visible { transform: translateY(0); }
-    .site-nav-inner {
-      max-width: 920px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 52px;
-    }
-    .site-nav-name {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.98rem;
-      font-weight: 400;
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .site-nav-links { display: flex; gap: 1.8rem; list-style: none; }
-    .site-nav-links a {
-      font-size: 0.82rem;
-      font-weight: 400;
-      color: var(--muted);
-      text-decoration: none;
-      padding-bottom: 2px;
+      background: none; border: none; cursor: pointer;
+      font-family: inherit; font-size: 0.85rem; font-weight: 400;
+      color: var(--muted); padding: 0.2rem 0;
       border-bottom: 1px solid transparent;
-      transition: color 0.2s, border-color 0.2s;
     }
-    .site-nav-links a:hover,
-    .site-nav-links a.active { color: var(--ink); border-bottom-color: var(--accent); }
+    .lang-btn.active { color: var(--ink); border-bottom-color: var(--accent); }
 
-    /* WRITING — bento grid, first card larger and filled */
-    .writing-intro {
-      font-size: 0.92rem;
-      font-weight: 300;
-      color: var(--muted);
-      margin-bottom: 1.8rem;
-      line-height: 1.6;
-      max-width: 60ch;
-    }
-    .writing-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-      border: 1px solid var(--ink);
-    }
-    .writing-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      margin: -1px;
-      border-radius: 0;
-      padding: 2.4rem;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-    .writing-card:hover { background: var(--white); }
-    .writing-card:first-child {
-      grid-column: 1 / -1;
-      background: var(--ink);
-    }
-    .writing-card:first-child:hover { background: var(--ink); }
-    .writing-card:first-child .writing-card-source { color: #A9C9BB; }
-    .writing-card:first-child .writing-card-title { color: var(--white); font-size: 1.35rem; }
-    .writing-card:first-child .writing-card-desc { color: rgba(255,255,255,0.65); }
-    .writing-card:first-child .writing-card-read { color: #A9C9BB; }
-    .writing-card-source {
-      font-size: 0.78rem;
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 3rem);
       font-weight: 400;
-      color: var(--muted);
-      margin-bottom: 0.7rem;
-    }
-    .writing-card-title {
-      font-family: 'Inter', sans-serif;
-      font-size: 1.12rem;
-      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
       color: var(--ink);
-      line-height: 1.4;
-      margin-bottom: 0.7rem;
-      flex-grow: 1;
+      margin-bottom: 1.1rem;
     }
-    .writing-card-desc {
-      font-size: 0.85rem;
+
+    .lead {
+      font-size: clamp(1.2rem, 3vw, 1.45rem);
       font-weight: 300;
-      color: var(--body);
-      line-height: 1.6;
-      margin-bottom: 1rem;
-    }
-    .writing-card-read {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--accent);
-    }
-    .writing-card-read svg {
-      width: 12px; height: 12px;
-      stroke: currentColor; fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round; stroke-linejoin: round;
-      transition: transform 0.2s;
-    }
-    .writing-card:hover .writing-card-read svg { transform: translateX(2px); }
-
-    @media (max-width: 680px) {
-      .writing-cards { grid-template-columns: 1fr; }
-      .writing-card:first-child { grid-column: auto; }
-    }
-
-    /* FEATURED — two boxes side by side */
-    .featured-link { text-decoration: none; display: block; }
-
-    .featured-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.2rem;
-      background: var(--bg);
-      border: 1px solid var(--ink);
-      border-radius: 0;
-      padding: 1.6rem;
-      height: 100%;
-      transition: background 0.2s;
-    }
-
-    .featured-item:hover { background: var(--white); }
-
-    .featured-title { font-size: 0.94rem; font-weight: 400; color: var(--ink); line-height: 1.5; margin-bottom: 0.35rem; }
-    .featured-source { font-size: 0.8rem; font-weight: 300; color: var(--muted); }
-
-    .featured-arrow {
-      width: 16px; height: 16px;
-      stroke: var(--accent); fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round; stroke-linejoin: round;
-      flex-shrink: 0;
-      transition: transform 0.2s;
-    }
-
-    .featured-item:hover .featured-arrow { transform: translate(2px, -2px); }
-
-    #featured .section-label + a,
-    #featured a + a {
-      display: block;
-    }
-
-    /* Featured grid wrapper injected via nth-of-type since links aren't wrapped in a container */
-    #featured {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-      align-items: stretch;
-      border: 1px solid var(--ink);
-    }
-    #featured .section-label { grid-column: 1 / -1; border: none; border-bottom: 1px solid var(--ink); margin-bottom: 0; padding: 1.2rem 2rem; }
-    #featured .featured-link { margin: -1px; }
-    #featured .featured-item { border: 1px solid var(--line); padding: 2rem; }
-
-    @media (max-width: 680px) {
-      #featured { grid-template-columns: 1fr; }
-    }
-
-    /* CONTACT — boxed panel, boxed inputs */
-    #contact { border: 1px solid var(--ink); padding: 0; }
-    #contact .section-label { margin: 2.4rem 0 2.4rem 2.4rem; }
-    .contact-form-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; padding: 0 2.4rem 2.4rem; }
-
-    .contact-hook {
-      font-family: 'Inter', sans-serif;
-      font-style: italic;
-      font-size: clamp(1.1rem, 2vw, 1.3rem);
-      font-weight: 400;
       line-height: 1.5;
       color: var(--ink);
+      margin-bottom: 3rem;
     }
 
-    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
-    .form-group:last-of-type { margin-bottom: 0; }
-
-    .form-label { font-size: 0.7rem; font-weight: 600; color: var(--muted); }
-
-    .form-input {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 0;
-      padding: 0.6rem 0.8rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 300;
-      color: var(--ink);
-      outline: none;
-      transition: border-color 0.2s;
-      width: 100%;
-    }
-
-    .form-input:focus { border-color: var(--accent); }
-    .form-input::placeholder { color: var(--muted); opacity: 0.6; }
-    .form-select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2316181a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.85rem center; padding-right: 2.2rem; }
-    .form-textarea { min-height: 110px; resize: vertical; }
-
-    .form-submit {
-      margin-top: 1.2rem;
-      background: var(--ink);
-      color: var(--white);
-      border: none;
-      border-radius: 0;
-      padding: 0.75rem 1.8rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.88rem;
+    h2 {
+      font-size: 1.15rem;
       font-weight: 500;
-      cursor: pointer;
-      transition: background 0.2s;
+      color: var(--ink);
+      margin: 3.2rem 0 1rem;
     }
 
-    .form-submit:hover { background: var(--accent); }
-    .form-success { margin-top: 1rem; font-size: 0.88rem; color: var(--accent); font-style: italic; }
+    p { margin-bottom: 1.1rem; }
+    strong { font-weight: 500; color: var(--ink); }
 
-    .footer-band { background: transparent; padding: 3rem 0; margin-top: 2rem; border-top: 1px solid var(--line); }
-    .footer-inner { max-width: 920px; margin: 0 auto; padding: 0 2.5rem; font-size: 0.78rem; color: var(--muted); }
+    ul.work { list-style: none; }
+    ul.work li { padding-left: 1.2rem; position: relative; margin-bottom: 0.9rem; }
+    ul.work li::before { content: '\2013'; position: absolute; left: 0; color: var(--accent); }
 
-    @keyframes fadeIn { to { opacity: 1; } }
+    .writing-intro { color: var(--muted); font-size: 0.95rem; }
 
-    @media (max-width: 680px) {
-      .header-inner { flex-direction: column; align-items: flex-start; gap: 1.2rem; padding: 1.8rem; }
-      .header-right { text-align: left; max-width: 100%; }
-      .page-body { padding-left: 1.2rem; padding-right: 1.2rem; }
-      .contact-form-grid { grid-template-columns: 1fr; gap: 1.5rem; padding: 0 1.2rem 1.2rem; }
-      #contact .section-label { margin-left: 1.2rem; }
-      .form-row-2 { grid-template-columns: 1fr; }
+    /* Medium posts: the update script fills this list; each post shows as a single line */
+    .writing-cards { display: flex; flex-direction: column; border-bottom: 1px solid var(--rule); margin-bottom: 1rem; }
+    .writing-card {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+      gap: 0.1rem 1.5rem;
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--rule);
+      text-decoration: none;
     }
+    .writing-card-title { order: 1; flex: 1 1 20rem; font-weight: 400; color: var(--ink); line-height: 1.45; }
+    .writing-card-source { order: 2; font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+    .writing-card-desc, .writing-card-read { display: none; }
+    .writing-card:nth-child(n+6) { display: none; }
+    .writing-card:hover .writing-card-title { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+    ul.media { list-style: none; margin-top: 1.6rem; }
+    ul.media li { margin-bottom: 0.7rem; line-height: 1.5; }
+    ul.media span { display: block; font-size: 0.82rem; color: var(--muted); }
+
+    footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); font-size: 0.82rem; color: var(--muted); }
   </style>
 </head>
 <body>
 
-  <div class="lang-bar">
-    <div class="lang-toggle">
-      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
-    </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">FR</button>
   </div>
 
-  <header>
-    <div class="header-inner">
-      <div class="header-left">
-        <h1 class="name">Christine Lau</h1>
-        <p class="tagline" id="tagline">Strategic Advisor</p>
-        <p class="tagline-sub" id="tagline-sub">Service &amp; Digital Performance &nbsp;·&nbsp; Public Sector Governance</p>
-        <p class="tagline-bilingual" id="tagline-bilingual">Bilingual &nbsp;·&nbsp; EN / FR</p>
-      </div>
-      <div class="header-right">
-        <p class="headline" id="headline">Building What Lasts.</p>
-      </div>
-    </div>
-  </header>
+  <main class="page">
 
-  <div class="page-body">
+    <h1>Christine Lau</h1>
+    <p class="lead" data-en="The gap between policy intent and real outcomes isn&rsquo;t a communication problem. It&rsquo;s a systems problem &mdash; and it&rsquo;s solvable." data-fr="L&rsquo;&eacute;cart entre l&rsquo;intention politique et les r&eacute;sultats concrets n&rsquo;est pas un probl&egrave;me de communication. C&rsquo;est un probl&egrave;me syst&eacute;mique &mdash; et il est r&eacute;soluble.">The gap between policy intent and real outcomes isn&rsquo;t a communication problem. It&rsquo;s a systems problem &mdash; and it&rsquo;s solvable.</p>
 
-    <!-- ABOUT -->
-    <div class="section-wrap" id="about">
-      <div class="section-white">
-        <div class="section-label" id="label-about">About</div>
-        <div class="about-grid">
-          <div class="about-quote" id="pull-quote-text">The gap between policy intent and real outcomes isn&rsquo;t a communication problem. It&rsquo;s a <em>systems problem</em> &mdash; and it&rsquo;s solvable.</div>
-          <div class="about-right">
-            <p class="bio" id="bio-text">My work is about making governments deliver &mdash; building the performance systems, governance structures, and accountability frameworks that close the gap between what policy promises and what people actually experience. I&rsquo;ve spent a career doing this work in both official languages, across some of Canada&rsquo;s largest and most complex public sector environments.</p>
-            <p class="known-for" id="known-for-text">Senior leaders bring me in when the stakes are high and the margin for error is low &mdash; when they need someone who understands how institutions actually function, not just how they&rsquo;re supposed to.</p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <p data-en="Over 25 years in the Canadian federal public service, I worked on making governments deliver by fixing the back end &mdash; building the performance systems, governance structures, and accountability frameworks that close the gap between what policy promises and what people actually experience. I did this work in both official languages, across some of Canada&rsquo;s largest and most complex public sector environments." data-fr="Pendant plus de 25 ans au sein de la fonction publique f&eacute;d&eacute;rale canadienne, j&rsquo;ai travaill&eacute; &agrave; faire en sorte que les gouvernements livrent en r&eacute;parant les rouages internes &mdash; en b&acirc;tissant les syst&egrave;mes de performance, les structures de gouvernance et les cadres de responsabilisation qui comblent l&rsquo;&eacute;cart entre ce que la politique promet et ce que les gens vivent r&eacute;ellement. J&rsquo;ai fait ce travail dans les deux langues officielles, dans certains des environnements du secteur public les plus vastes et les plus complexes du Canada.">Over 25 years in the Canadian federal public service, I worked on making governments deliver by fixing the back end &mdash; building the performance systems, governance structures, and accountability frameworks that close the gap between what policy promises and what people actually experience. I did this work in both official languages, across some of Canada&rsquo;s largest and most complex public sector environments.</p>
 
-    <!-- WORKING TOGETHER — intro paragraph removed -->
-    <div class="section-wrap" id="services">
-      <div class="section-surface">
-        <div class="section-label" id="label-working">Working Together</div>
-        <div class="working-cols">
-          <div class="working-col">
-            <div class="working-col-title" id="col1-title">Service &amp; Digital Performance</div>
-            <div class="working-col-desc" id="col1-desc">Connecting service delivery to real outcomes through measurement that actually drives decisions</div>
-            <ul>
-              <li data-en="Integrated service improvement and delivery design" data-fr="Amélioration intégrée des services et conception de la prestation">Integrated service improvement and delivery design</li>
-              <li data-en="Cross-ministry coordination and alignment" data-fr="Coordination et alignement interministériels">Cross-ministry coordination and alignment</li>
-              <li data-en="Performance measurement and outcome reporting" data-fr="Mesure du rendement et rapports sur les résultats">Performance measurement and outcome reporting</li>
-              <li data-en="Digital policy and oversight advisory" data-fr="Conseils en politique numérique et surveillance">Digital policy and oversight advisory</li>
-              <li data-en="Enterprise performance frameworks" data-fr="Cadres de performance organisationnels">Enterprise performance frameworks</li>
-            </ul>
-          </div>
-          <div class="working-col">
-            <div class="working-col-title" id="col2-title">Public Sector Governance</div>
-            <div class="working-col-desc" id="col2-desc">Building accountability structures and decision frameworks that hold up under pressure</div>
-            <ul>
-              <li data-en="Accountability and governance design" data-fr="Conception de la responsabilisation et de la gouvernance">Accountability and governance design</li>
-              <li data-en="Executive advisory and decision support" data-fr="Conseil exécutif et aide à la décision">Executive advisory and decision support</li>
-              <li data-en="Organizational alignment and strategic planning" data-fr="Alignement organisationnel et planification stratégique">Organizational alignment and strategic planning</li>
-              <li data-en="Corporate reporting and management frameworks" data-fr="Rapports ministériels et cadres de gestion">Corporate reporting and management frameworks</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
+    <p data-en="Throughout my career, senior leaders have brought me in when the stakes were high and the margin for error was low &mdash; when they needed someone who understood how institutions actually function, not just how they&rsquo;re supposed to." data-fr="Tout au long de ma carri&egrave;re, des leaders s&eacute;niors ont fait appel &agrave; moi quand les enjeux &eacute;taient &eacute;lev&eacute;s et la marge d&rsquo;erreur faible &mdash; quand ils avaient besoin de quelqu&rsquo;un qui comprenait r&eacute;ellement le fonctionnement des institutions, pas seulement comment elles sont cens&eacute;es fonctionner.">Throughout my career, senior leaders have brought me in when the stakes were high and the margin for error was low &mdash; when they needed someone who understood how institutions actually function, not just how they&rsquo;re supposed to.</p>
 
-    <!-- SELECTED WORK -->
-    <div class="section-wrap" id="work">
-      <div class="section-white">
-        <div class="section-label" id="label-work">Selected Work</div>
-        <div class="highlights">
-          <div class="highlight-item" data-en="Originated the conceptual framework and design architecture behind the Enterprise Health Approach — a risk-based service and digital oversight model informing Canada's Policy on Service and Digital reset." data-fr="Élaboré le cadre conceptuel et l'architecture de conception de l'Approche santé organisationnelle — un modèle de surveillance numérique et des services fondé sur le risque qui oriente la réinitialisation de la Politique sur les services et le numérique du Canada.">Originated the conceptual framework and design architecture behind the Enterprise Health Approach — a risk-based service and digital oversight model informing Canada's Policy on Service and Digital reset.</div>
-          <div class="highlight-item" data-en="Led business readiness and national deployment for a major service modernization initiative — coordinating delivery across a coast-to-coast network and ensuring continuity through a high-stakes transition." data-fr="Dirigé la préparation opérationnelle et le déploiement national d'une initiative de modernisation des services — coordonnant la prestation à l'échelle d'un réseau national et assurant la continuité lors d'une transition à enjeux élevés.">Led business readiness and national deployment for a major service modernization initiative — coordinating delivery across a coast-to-coast network and ensuring continuity through a high-stakes transition.</div>
-          <div class="highlight-item" data-en="Designed and implemented an enterprise performance framework for the entire core federal public service — spanning 100+ organizations — supporting whole-of-government service and digital policy." data-fr="Conçu et mis en œuvre un cadre de performance d'entreprise pour l'ensemble de la fonction publique fédérale — couvrant plus de 100 organisations — à l'appui de la politique gouvernementale sur les services et le numérique.">Designed and implemented an enterprise performance framework for the entire core federal public service — spanning 100+ organizations — supporting whole-of-government service and digital policy.</div>
-          <div class="highlight-item" data-en="Developed an internal service accountability framework encompassing all corporate service lines, improving coherence and enabling evidence-based management decisions." data-fr="Élaboré un cadre de responsabilisation des services internes couvrant l'ensemble des services ministériels, améliorant la cohérence et permettant des décisions de gestion fondées sur des données probantes.">Developed an internal service accountability framework encompassing all corporate service lines, improving coherence and enabling evidence-based management decisions.</div>
-          <div class="highlight-item" data-en="Unified fragmented policy domains — IT, cyber, data, and information management — into a single performance framework, improving coherence, enabling data interoperability, and eliminating duplication across the federal enterprise." data-fr="Unifié des domaines politiques fragmentés — TI, cybersécurité, données et gestion de l'information — dans un cadre de performance unique, améliorant la cohérence, favorisant l'interopérabilité des données et éliminant les chevauchements à l'échelle de l'entreprise fédérale.">Unified fragmented policy domains — IT, cyber, data, and information management — into a single performance framework, improving coherence, enabling data interoperability, and eliminating duplication across the federal enterprise.</div>
-        </div>
-      </div>
-    </div>
+    <p data-en="My work has focused on two areas. <strong>Service and digital performance:</strong> connecting service delivery to real outcomes through measurement that actually drives decisions. <strong>Public sector governance:</strong> building accountability structures and decision frameworks that hold up under pressure." data-fr="Mon travail a port&eacute; sur deux domaines. <strong>Performance num&eacute;rique et des services&nbsp;:</strong> relier la prestation de services aux r&eacute;sultats concrets gr&acirc;ce &agrave; une mesure qui oriente r&eacute;ellement les d&eacute;cisions. <strong>Gouvernance du secteur public&nbsp;:</strong> b&acirc;tir des structures de responsabilisation et des cadres d&eacute;cisionnels qui r&eacute;sistent &agrave; l&rsquo;&eacute;preuve.">My work has focused on two areas. <strong>Service and digital performance:</strong> connecting service delivery to real outcomes through measurement that actually drives decisions. <strong>Public sector governance:</strong> building accountability structures and decision frameworks that hold up under pressure.</p>
 
-    <!-- WRITING -->
-    <div class="section-wrap" id="writing">
-      <div class="section-white">
-        <div class="section-label" id="label-writing">Writing</div>
-        <p class="writing-intro" id="writing-intro">On governance, accountability, digital government, and the gap between policy ambitions and what actually gets delivered.</p>
-        <div class="writing-cards">
+    <h2 data-en="Selected work" data-fr="R&eacute;alisations choisies">Selected work</h2>
+    <p data-en="The common thread is the back end: the measurement, oversight, and accountability machinery that decides whether a policy becomes a service people can actually use." data-fr="Le fil conducteur&nbsp;: les rouages internes &mdash; la mesure, la surveillance et la responsabilisation qui d&eacute;terminent si une politique devient un service r&eacute;ellement utilisable.">The common thread is the back end: the measurement, oversight, and accountability machinery that decides whether a policy becomes a service people can actually use.</p>
+    <ul class="work">
+      <li data-en="Originated the conceptual framework and design architecture behind the Enterprise Health Approach — a risk-based service and digital oversight model informing Canada's Policy on Service and Digital reset." data-fr="Élaboré le cadre conceptuel et l'architecture de conception de l'Approche santé organisationnelle — un modèle de surveillance numérique et des services fondé sur le risque qui oriente la réinitialisation de la Politique sur les services et le numérique du Canada.">Originated the conceptual framework and design architecture behind the Enterprise Health Approach — a risk-based service and digital oversight model informing Canada's Policy on Service and Digital reset.</li>
+      <li data-en="Designed and implemented an enterprise performance framework for the entire core federal public service — spanning 100+ organizations — supporting whole-of-government service and digital policy." data-fr="Conçu et mis en œuvre un cadre de performance d'entreprise pour l'ensemble de la fonction publique fédérale — couvrant plus de 100 organisations — à l'appui de la politique gouvernementale sur les services et le numérique.">Designed and implemented an enterprise performance framework for the entire core federal public service — spanning 100+ organizations — supporting whole-of-government service and digital policy.</li>
+      <li data-en="Unified fragmented policy domains — IT, cyber, data, and information management — into a single performance framework, improving coherence, enabling data interoperability, and eliminating duplication across the federal enterprise." data-fr="Unifié des domaines politiques fragmentés — TI, cybersécurité, données et gestion de l'information — dans un cadre de performance unique, améliorant la cohérence, favorisant l'interopérabilité des données et éliminant les chevauchements à l'échelle de l'entreprise fédérale.">Unified fragmented policy domains — IT, cyber, data, and information management — into a single performance framework, improving coherence, enabling data interoperability, and eliminating duplication across the federal enterprise.</li>
+    </ul>
+
+    <h2 data-en="Writing and media" data-fr="&Eacute;crits et m&eacute;dias">Writing and media</h2>
+    <p class="writing-intro" data-en="On governance, accountability, digital government, and the gap between policy ambitions and what actually gets delivered." data-fr="Sur la gouvernance, la responsabilisation, le gouvernement num&eacute;rique et l&rsquo;&eacute;cart entre les ambitions politiques et ce qui est r&eacute;ellement livr&eacute;.">On governance, accountability, digital government, and the gap between policy ambitions and what actually gets delivered.</p>
+
+    <div class="writing-cards">
         <!-- WRITING-CARDS:START -->
           <a class="writing-card" href="https://medium.com/@christinelauca/the-conditions-for-change-8786521aacc8" target="_blank" rel="noopener">
             <div class="writing-card-source">Medium &nbsp;&middot;&nbsp; November 2026</div>
@@ -615,231 +167,31 @@
             <span class="writing-card-read">Read <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
           </a>
           <!-- WRITING-CARDS:END -->
-        </div>
-      </div>
     </div>
+    <p><a href="https://medium.com/@christinelauca" target="_blank" rel="noopener" data-en="All posts on Medium" data-fr="Tous mes articles sur Medium">All posts on Medium</a></p>
 
-    <!-- FEATURED -->
-    <div class="section-wrap" id="featured">
-      <div class="section-white">
-        <div class="section-label" id="label-featured">Featured</div>
-        <a class="featured-link" href="https://www.teachingpublicservice.digital/case-study-christine-lau" target="_blank" rel="noopener">
-          <div class="featured-item">
-            <div class="featured-text">
-              <div class="featured-title" id="featured-title-1">Case study: Building enterprise digital performance measurement in the Canadian federal government</div>
-              <div class="featured-source">Teaching Public Service in the Digital Age &nbsp;·&nbsp; 2025</div>
-            </div>
-            <svg viewBox="0 0 24 24" class="featured-arrow"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-          </div>
-        </a>
-        <a class="featured-link" href="https://publicsectornetwork.com/insight/lets-chat-with-treasury-board-of-canada-secretariat-modernizing-the-policy-on-service-and-digital" target="_blank" rel="noopener">
-          <div class="featured-item">
-            <div class="featured-text">
-              <div class="featured-title" id="featured-title-2">Enterprise Health Approach and the modernization of Canada's Policy on Service and Digital</div>
-              <div class="featured-source">Public Sector Network &nbsp;·&nbsp; 2025</div>
-            </div>
-            <svg viewBox="0 0 24 24" class="featured-arrow"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-          </div>
-        </a>
-      </div>
-    </div>
+    <ul class="media">
+      <li><a href="https://www.teachingpublicservice.digital/case-study-christine-lau" target="_blank" rel="noopener">Case study: Building enterprise digital performance measurement in the Canadian federal government</a><span>Teaching Public Service in the Digital Age, 2025</span></li>
+      <li><a href="https://publicsectornetwork.com/insight/lets-chat-with-treasury-board-of-canada-secretariat-modernizing-the-policy-on-service-and-digital" target="_blank" rel="noopener">Enterprise Health Approach and the modernization of Canada's Policy on Service and Digital</a><span>Public Sector Network, 2025</span></li>
+    </ul>
 
-    <!-- CONTACT -->
-    <div class="section-wrap" id="contact">
-      <div class="section-surface">
-        <div class="section-label" id="label-contact">Get in Touch</div>
-        <div class="contact-form-grid">
-          <div class="contact-form-left">
-            <p class="contact-hook" id="contact-hook">Let's talk about what's not working — and what could.</p>
-          </div>
-          <div class="contact-form-right">
-            <form id="contact-form" action="https://formspree.io/f/mnjrodga" method="POST">
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label class="form-label" for="cf-name" id="label-name">Name</label>
-                  <input class="form-input" type="text" id="cf-name" name="name" placeholder="Your name" required />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="cf-email" id="label-email">Email</label>
-                  <input class="form-input" type="email" id="cf-email" name="email" placeholder="your@email.com" required />
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="cf-topic" id="label-topic">What's this about?</label>
-                <select class="form-input form-select" id="cf-topic" name="topic" required>
-                  <option value="" disabled selected>Select one</option>
-                  <option value="performance">Nerding out on performance measurement</option>
-                  <option value="service">Rethinking service improvement</option>
-                  <option value="writing">Writing or collaborative project</option>
-                  <option value="contracting">Contracting or engagement opportunity</option>
-                  <option value="speaking">Speaking invitation</option>
-                  <option value="other">Something else</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="cf-message" id="label-message">Tell me more.</label>
-                <textarea class="form-input form-textarea" id="cf-message" name="message" placeholder="Be as specific as you like." required></textarea>
-              </div>
-              <button class="form-submit" type="submit" id="form-submit-btn">Send message →</button>
-              <p class="form-success" id="form-success" style="display:none;">Thank you — I'll be in touch.</p>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
+    <h2 data-en="Get in touch" data-fr="Me joindre">Get in touch</h2>
+    <p data-en="Let&rsquo;s talk about what&rsquo;s not working &mdash; and what could. For speaking, writing projects, or a conversation about service improvement, governance or performance measurement, send me an email." data-fr="Parlons de ce qui ne fonctionne pas &mdash; et de ce qui pourrait. Pour une conf&eacute;rence, un projet d&rsquo;&eacute;criture ou une conversation sur l&rsquo;am&eacute;lioration des services, la gouvernance ou la mesure du rendement, &eacute;crivez-moi.">Let&rsquo;s talk about what&rsquo;s not working &mdash; and what could. For speaking, writing projects, or a conversation about service improvement, governance or performance measurement, send me an email.</p>
+    <p><a href="mailto:christine@christinelau.ca">christine@christinelau.ca</a><br /><a href="https://www.linkedin.com/in/chlau" target="_blank" rel="noopener">LinkedIn</a><br /><a href="https://mstdn.ca/@CLau" target="_blank" rel="me noopener">Mastodon</a></p>
 
-  </div>
+    <footer id="footer-text">Ottawa / Gatineau, Canada</footer>
 
-  <div class="footer-band">
-    <div class="footer-inner">
-      <span id="footer-text">Ottawa / Gatineau · Canada</span>
-    </div>
-  </div>
+  </main>
 
   <script>
-    const content = {
-      en: {
-        tagline: "Strategic Advisor",
-        taglineSub: "Service & Digital Performance \u00b7 Public Sector Governance",
-        taglineBilingual: "Bilingual \u00b7 EN / FR",
-        headline: "Building What Lasts.",
-        pullQuote: "\u201cThe gap between policy intent and real outcomes isn\u2019t a communication problem. It\u2019s a systems problem \u2014 and it\u2019s solvable.\u201d",
-        labelAbout: "About",
-        bio: "My work is about making governments deliver \u2014 building the performance systems, governance structures, and accountability frameworks that close the gap between what policy promises and what people actually experience. I\u2019ve spent a career doing this work in both official languages, across some of Canada\u2019s largest and most complex public sector environments.",
-        knownFor: "Senior leaders bring me in when the stakes are high and the margin for error is low \u2014 when they need someone who understands how institutions actually function, not just how they\u2019re supposed to.",
-        labelWorking: "Working Together",
-        col1Title: "Service & Digital Performance",
-        col1Desc: "Connecting service delivery to real outcomes through measurement that actually drives decisions",
-        col2Title: "Public Sector Governance",
-        col2Desc: "Building accountability structures and decision frameworks that hold up under pressure",
-        labelWork: "Selected Work",
-        labelWriting: "Writing",
-        writingIntro: "On governance, accountability, digital government, and the gap between policy ambitions and what actually gets delivered.",
-        labelFeatured: "Featured",
-        labelContact: "Get in Touch",
-        contactHook: "Let\u2019s talk about what\u2019s not working \u2014 and what could.",
-        labelName: "Name",
-        labelEmail: "Email",
-        labelTopic: "What\u2019s this about?",
-        labelMessage: "Tell me more.",
-        formSubmit: "Send message \u2192",
-        footer: "Ottawa / Gatineau \u00b7 Canada"
-      },
-      fr: {
-        tagline: "Conseill\u00e8re strat\u00e9gique",
-        taglineSub: "Performance num\u00e9rique et des services \u00b7 Gouvernance du secteur public",
-        taglineBilingual: "Bilingue \u00b7 FR / EN",
-        headline: "B\u00e2tir ce qui dure.",
-        pullQuote: "\u00ab\u00a0L\u2019\u00e9cart entre l\u2019intention politique et les r\u00e9sultats concrets n\u2019est pas un probl\u00e8me de communication. C\u2019est un probl\u00e8me syst\u00e9mique \u2014 et il est r\u00e9soluble.\u00a0\u00bb",
-        labelAbout: "\u00c0 propos",
-        bio: "Mon travail consiste \u00e0 faire en sorte que les gouvernements livrent \u2014 en b\u00e2tissant les syst\u00e8mes de performance, les structures de gouvernance et les cadres de responsabilisation qui comblent l\u2019\u00e9cart entre ce que la politique promet et ce que les gens vivent r\u00e9ellement. J\u2019ai pass\u00e9 une carri\u00e8re \u00e0 faire ce travail dans les deux langues officielles, dans certains des environnements du secteur public les plus vastes et les plus complexes du Canada.",
-        knownFor: "Les leaders s\u00e9niors font appel \u00e0 moi quand les enjeux sont \u00e9lev\u00e9s et la marge d\u2019erreur est faible \u2014 quand ils ont besoin de quelqu\u2019un qui comprend r\u00e9ellement le fonctionnement des institutions, pas seulement comment elles sont cens\u00e9es fonctionner.",
-        labelWorking: "Travailler ensemble",
-        col1Title: "Performance num\u00e9rique et des services",
-        col1Desc: "Relier la prestation de services aux r\u00e9sultats concrets gr\u00e2ce \u00e0 une mesure qui oriente r\u00e9ellement les d\u00e9cisions",
-        col2Title: "Gouvernance du secteur public",
-        col2Desc: "B\u00e2tir des structures de responsabilisation et des cadres d\u00e9cisionnels qui r\u00e9sistent \u00e0 l\u2019\u00e9preuve",
-        labelWork: "R\u00e9alisations choisies",
-        labelWriting: "\u00c9crits",
-        writingIntro: "Sur la gouvernance, la responsabilisation, le gouvernement num\u00e9rique et l\u2019\u00e9cart entre les ambitions politiques et ce qui est r\u00e9ellement livr\u00e9.",
-        labelFeatured: "En vedette",
-        labelContact: "Contactez-moi",
-        contactHook: "Parlons de ce qui ne fonctionne pas \u2014 et de ce qui pourrait.",
-        labelName: "Nom",
-        labelEmail: "Courriel",
-        labelTopic: "De quoi s\u2019agit-il?",
-        labelMessage: "Dites-m\u2019en plus.",
-        formSubmit: "Envoyer \u2192",
-        footer: "Ottawa / Gatineau \u00b7 Canada"
-      }
-    };
-
     function setLang(lang) {
-      const c = content[lang];
-      document.getElementById('tagline').textContent = c.tagline;
-      document.getElementById('tagline-sub').innerHTML = c.taglineSub;
-      document.getElementById('tagline-bilingual').textContent = c.taglineBilingual;
-      document.getElementById('headline').textContent = c.headline;
-      document.getElementById('pull-quote-text').textContent = c.pullQuote;
-      document.getElementById('label-about').childNodes[0].textContent = c.labelAbout;
-      document.getElementById('bio-text').textContent = c.bio;
-      document.getElementById('known-for-text').textContent = c.knownFor;
-      document.getElementById('label-working').childNodes[0].textContent = c.labelWorking;
-      document.getElementById('col1-title').textContent = c.col1Title;
-      document.getElementById('col1-desc').textContent = c.col1Desc;
-      document.getElementById('col2-title').textContent = c.col2Title;
-      document.getElementById('col2-desc').textContent = c.col2Desc;
-      document.getElementById('label-work').childNodes[0].textContent = c.labelWork;
-      document.getElementById('label-writing').childNodes[0].textContent = c.labelWriting;
-      document.getElementById('writing-intro').textContent = c.writingIntro;
-      document.getElementById('label-featured').childNodes[0].textContent = c.labelFeatured;
-      document.getElementById('label-contact').childNodes[0].textContent = c.labelContact;
-      document.getElementById('footer-text').textContent = c.footer;
-      document.getElementById('contact-hook').textContent = c.contactHook;
-      document.getElementById('label-name').textContent = c.labelName;
-      document.getElementById('label-email').textContent = c.labelEmail;
-      document.getElementById('label-topic').textContent = c.labelTopic;
-      document.getElementById('label-message').textContent = c.labelMessage;
-      document.getElementById('form-submit-btn').textContent = c.formSubmit;
-
-      document.querySelectorAll('[data-en]').forEach(el => {
+      document.querySelectorAll('[data-en]').forEach(function (el) {
         el.innerHTML = el.getAttribute('data-' + lang);
       });
-
       document.getElementById('btn-en').classList.toggle('active', lang === 'en');
       document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
       document.documentElement.lang = lang;
     }
-
-    const form = document.getElementById('contact-form');
-    form.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const btn = document.getElementById('form-submit-btn');
-      btn.textContent = 'Sending\u2026';
-      btn.disabled = true;
-      try {
-        const res = await fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
-        });
-        if (res.ok) {
-          form.reset();
-          btn.style.display = 'none';
-          document.getElementById('form-success').style.display = 'block';
-        } else {
-          btn.textContent = 'Something went wrong \u2014 try emailing directly.';
-          btn.disabled = false;
-        }
-      } catch {
-        btn.textContent = 'Something went wrong \u2014 try emailing directly.';
-        btn.disabled = false;
-      }
-    });
-
-    // Sticky nav
-    const nav = document.getElementById('site-nav');
-    const header = document.querySelector('header');
-    const navLinks = document.querySelectorAll('.site-nav-links a');
-    const sections = ['about','services','work','writing','featured','contact'].map(id => document.getElementById(id)).filter(Boolean);
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(a => {
-            a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
-          });
-        }
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-
-    sections.forEach(s => observer.observe(s));
-
-    window.addEventListener('scroll', () => {
-      const pastHeader = window.scrollY > header.offsetHeight - 60;
-      nav.classList.toggle('visible', pastHeader);
-    }, { passive: true });
-
   </script>
 
 </body>
